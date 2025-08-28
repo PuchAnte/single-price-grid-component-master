@@ -1,0 +1,128 @@
+@import url("https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap");
+
+* {
+	box-sizing: border-box;
+	padding: 0;
+	margin: 0;
+}
+:root {
+	--teal-500: hsl(179, 62%, 43%);
+	--teal-600: hsl(179, 59%, 54%);
+	--green-400: hsl(71, 73%, 54%);
+	--teal-100: hsl(204, 43%, 93%);
+	--font-family: "Karla", sans-serif;
+	--gray-500: hsl(218, 22%, 67%);
+	--slight-weights: 400;
+	--font-size: 16px;
+	--bold-weights: 700;
+}
+
+body {
+	display: grid;
+	height: 100vh;
+	align-items: center;
+	grid-template-rows: 9fr 1fr;
+	background-color: var(--teal-100);
+	justify-items: center;
+	/*NO se usa place content, porque centra dentro del contenedor llevando al footer al medio mismo, por debajo del main*/
+}
+
+main {
+	width: 600px;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	place-content: center;
+	font-family: "Karla", "Courier New", Courier, monospace;
+	grid-template-areas:
+		"top top"
+		"bottom last";
+
+	@media only screen and (max-width: 375px) {
+		margin: 10% 0;
+		width: 90%;
+		grid-template-columns: 1fr;
+		grid-template-areas:
+			"top"
+			"bottom"
+			"last";
+	}
+
+	> div {
+		padding: 2rem;
+		display: flex;
+		flex-direction: column;
+		gap: 15px;
+		justify-content: left;
+	}
+}
+
+h1 {
+	font-size: 1.4rem;
+	color: var(--teal-500);
+	font-weight: var(--bold-weights);
+}
+
+ul {
+	list-style: none;
+	line-height: 20px;
+}
+
+button {
+	background-color: var(--green-400);
+	border: none;
+	border-radius: 6px;
+	height: 45px;
+}
+
+div:nth-child(1) {
+	grid-area: top;
+	background-color: white;
+}
+
+div:nth-child(2) {
+	grid-area: bottom;
+	background-color: var(--teal-500);
+}
+
+span {
+	font-size: 2rem;
+	font-weight: var(--bold-weights);
+	margin-right: 0.7rem;
+}
+
+.white-text {
+	color: white;
+}
+.subtext-size {
+	font-size: 0.99rem;
+}
+
+.gray-info {
+	color: var(--gray-500);
+	line-height: 1.5rem;
+}
+
+.green-data {
+	color: var(--green-400);
+	font-size: 1.1rem;
+}
+
+li {
+	color: var(--teal-100);
+	font-size: 0.7rem;
+	line-height: 1.1rem;
+}
+
+.small-weight {
+	font-size: 1rem;
+	font-weight: var(--slight-weights);
+}
+
+div:nth-child(3) {
+	grid-area: last;
+	background-color: var(--teal-600);
+}
+
+footer {
+	align-self: self-end;
+}
